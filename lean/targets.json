@@ -9,5 +9,35 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-105730-5C81-FMSLucasEvenPeriodsMinusOne",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every even parameter $p$ and even modulus $m>2$ in the setting below with $q=-1$, does the existence of the entry point $e_V(m)$ imply $\\pi_U(m)=\\pi_V(m)$?",
+          "title": "Fiebig–Mbirika–Spilker Question 5.3 on Equal Lucas Periods for q = −1 and Even p, m",
+          "value": "For even p every term of V is even. With even m, the coprimality hypothesis in Ballot’s Theorem 3.12 therefore fails. Question 5.3 tests whether a positive-index zero still forces the periods to agree when q = −1."
+        },
+        "zh": {
+          "statement": "在以下 $q=-1$ 的设定中，对每个偶参数 $p$ 和偶模数 $m>2$，若秩 $e_V(m)$ 存在，是否必有 $\\pi_U(m)=\\pi_V(m)$？",
+          "title": "Fiebig–Mbirika–Spilker 问题 5.3：q = −1 且 p、m 均为偶数时卢卡斯序列的周期相等",
+          "value": "当 p 为偶数时，V 的所有项都是偶数，所以对偶数模 m，Ballot 定理 3.12 的互素条件不成立。问题 5.3 考察 q = −1 时，一个正指标零项是否仍能保证两个周期相等。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Morgan Fiebig",
+          "aBa Mbirika",
+          "Jürgen Spilker"
+        ],
+        "locator": "arXiv:2408.14632v2, §5, Question 5.3, p. 32, extending Corollary 3.13 (p. 17).",
+        "path": "README.md",
+        "prior_credit": "Morgan Fiebig, aBa Mbirika and Jürgen Spilker posed Question 5.3 and reported Mathematica evidence. Their Corollary 3.13, a consequence of Ballot’s Theorem 3.12, proves the conditional equality in the cases p odd or p even and m odd.",
+        "revision": "5d4441e6bcca23dbc41a94e8be8cd28986685541",
+        "sha256": "298d0134d73501c492120e5fa4d6c8083775ae3ef1142900bce385b011080277"
+      },
+      "state": "preparing",
+      "target_digest": "7fe59fba63bc7fe452dfa4edb09e60e7bd6aadfab27eaa3b8c14ff49bd482aff"
+    }
+  }
 }

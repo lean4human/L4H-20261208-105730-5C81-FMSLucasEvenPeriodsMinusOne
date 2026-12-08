@@ -24,6 +24,30 @@
           "value": "当 p 为偶数时，V 的所有项都是偶数，所以对偶数模 m，Ballot 定理 3.12 的互素条件不成立。问题 5.3 考察 q = −1 时，一个正指标零项是否仍能保证两个周期相等。"
         }
       },
+      "review": {
+        "boundary_cases": "The source corollary imposes m > 2. At m = 2 and even p, V is constantly zero modulo 2 and U alternates, with respective periods 1 and 2. The case m = 4 is in scope. Definition 2.9 requires a positive index, and Definition 2.7 does the same for a return.",
+        "correspondence": {
+          "conclusion": "There is a single positive index that is the least initial-pair return of U and of V modulo m.",
+          "correspondence": "Reduction from ℤ to ZMod m preserves the initial conditions and recurrence by induction. Positive integer indices and moduli have exactly the relevant natural-number representatives, and congruence becomes equality in ZMod m.",
+          "definitions": "Definition 2.1 gives U₀ = 0, U₁ = 1, V₀ = 2 and V₁ = p and the recurrence with coefficient −q. Definition 2.7 takes the first positive return of the initial pair. Definition 2.9 defines the entry point as the first positive zero modulo m.",
+          "hypotheses": "The target fixes q = −1, takes nonzero even integral p and even m > 2, and assumes a positive-index zero of V modulo m. The coprimality conventions hold automatically for q = −1.",
+          "reviewer": "site-review-8xYAc1hfViLrRuiNozNBISKI7VKIwgg7VBnaS4Dh42E",
+          "scope": "The v2 question requests the even-even extension at q = −1. The parameter may have either sign. The same-paper case q = 1 with an exceptional modulus is Question 5.4.",
+          "source_statement": "Question 5.3 in Fiebig, Mbirika and Spilker, arXiv:2408.14632v2, §5, p. 32, asks whether Corollary 3.13 on p. 17 extends to even p and even m at q = −1."
+        },
+        "dependencies": "The target imports Mathlib.Data.ZMod.Basic and Mathlib.Order.Bounds.Basic. The two definitions implement recurrence and IsLeast. The separate complete proof uses even_lucas_periods at fixed TrureTuring commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+        "domains": "p : ℤ includes both signs, and p ≠ 0 is the nondegeneracy condition at q = −1. The positive m > 2 and positive-index predicates agree with the natural-number representation.",
+        "evidence": {
+          "audit_sha256": "871a312f6018f4a3e5920902191a5c6b637b357925891f32409766d8bb8e81aa",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e9c2e0acad5ec97a7f8252ab3bdd56e9e46b36b6cfdef04032fbd6122f65e61a"
+        },
+        "nonvacuity": "With p = 4 and m = 4, V₁ ≡ 0. In ZMod 4 the U residues alternate 0,1 and the V residues alternate 2,0, giving least period 2 for each.",
+        "preparer": "site-publication-5d4441e6bcca23dbc41a94e8be8cd28986685541",
+        "reviewer": "site-review-8xYAc1hfViLrRuiNozNBISKI7VKIwgg7VBnaS4Dh42E",
+        "source_sha256": "298d0134d73501c492120e5fa4d6c8083775ae3ef1142900bce385b011080277",
+        "target_digest": "7fe59fba63bc7fe452dfa4edb09e60e7bd6aadfab27eaa3b8c14ff49bd482aff"
+      },
       "source": {
         "authors": [
           "Morgan Fiebig",
@@ -36,7 +60,7 @@
         "revision": "5d4441e6bcca23dbc41a94e8be8cd28986685541",
         "sha256": "298d0134d73501c492120e5fa4d6c8083775ae3ef1142900bce385b011080277"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7fe59fba63bc7fe452dfa4edb09e60e7bd6aadfab27eaa3b8c14ff49bd482aff"
     }
   }

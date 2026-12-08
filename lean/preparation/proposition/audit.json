@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The source corollary imposes m > 2. At m = 2 and even p, V is constantly zero modulo 2 and U alternates, with respective periods 1 and 2. The case m = 4 is in scope. Definition 2.9 requires a positive index, and Definition 2.7 does the same for a return.",
+      "clause": "parameter-domain",
+      "conclusion": "The domain binds the implication about least-period equality.",
+      "definitions": "Even p and Even m express divisibility by two over ℤ and ℕ, respectively.",
+      "dependencies": "The target imports Mathlib.Data.ZMod.Basic and Mathlib.Order.Bounds.Basic. The two definitions implement recurrence and IsLeast. The separate complete proof uses even_lucas_periods at fixed TrureTuring commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "hypotheses": "At q = −1, the original nonzero and nondegenerate parameter requirements reduce to p ≠ 0, and both gcd conditions hold.",
+      "nonvacuity": "With p = 4 and m = 4, V₁ ≡ 0. In ZMod 4 the U residues alternate 0,1 and the V residues alternate 2,0, giving least period 2 for each.",
+      "quantifiers": "Both variables are universally quantified. The modulus may be represented by a natural number under m > 2.",
+      "scope_and_credit": "Morgan Fiebig, aBa Mbirika and Jürgen Spilker posed the even-even extension for q = −1 in v2 Question 5.3. Their Corollary 3.13 handles the earlier parity classes from Ballot’s sufficient condition. The complete Lean solution uses the later TrureTuring theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source corollary imposes m > 2. At m = 2 and even p, V is constantly zero modulo 2 and U alternates, with respective periods 1 and 2. The case m = 4 is in scope. Definition 2.9 requires a positive index, and Definition 2.7 does the same for a return.",
+      "clause": "lucas-recurrence",
+      "conclusion": "The terms used for the zero and return predicates are the paper’s terms reduced modulo m.",
+      "definitions": "Definition 2.1 supplies the recurrence and both initial pairs. The two lets use (0,1) and (2,p).",
+      "dependencies": "The target imports Mathlib.Data.ZMod.Basic and Mathlib.Order.Bounds.Basic. The two definitions implement recurrence and IsLeast. The separate complete proof uses even_lucas_periods at fixed TrureTuring commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "hypotheses": "At q = −1 the coefficient −q in Definition 2.1 is +1.",
+      "nonvacuity": "With p = 4 and m = 4, V₁ ≡ 0. In ZMod 4 the U residues alternate 0,1 and the V residues alternate 2,0, giving least period 2 for each.",
+      "quantifiers": "The recurrence determines terms at every natural index for each prescribed initial pair.",
+      "scope_and_credit": "Morgan Fiebig, aBa Mbirika and Jürgen Spilker posed the even-even extension for q = −1 in v2 Question 5.3. Their Corollary 3.13 handles the earlier parity classes from Ballot’s sufficient condition. The complete Lean solution uses the later TrureTuring theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source corollary imposes m > 2. At m = 2 and even p, V is constantly zero modulo 2 and U alternates, with respective periods 1 and 2. The case m = 4 is in scope. Definition 2.9 requires a positive index, and Definition 2.7 does the same for a return.",
+      "clause": "positive-entry",
+      "conclusion": "The positive zero is the premise of the period equality.",
+      "definitions": "The well-ordering of positive indices recovers the least r in Definition 2.9 from the existential witness.",
+      "dependencies": "The target imports Mathlib.Data.ZMod.Basic and Mathlib.Order.Bounds.Basic. The two definitions implement recurrence and IsLeast. The separate complete proof uses even_lucas_periods at fixed TrureTuring commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "hypotheses": "The existence condition of Corollary 3.13 is retained in its even-even extension.",
+      "nonvacuity": "With p = 4 and m = 4, V₁ ≡ 0. In ZMod 4 the U residues alternate 0,1 and the V residues alternate 2,0, giving least period 2 for each.",
+      "quantifiers": "The entry point exists exactly when some r > 0 gives a zero of V.",
+      "scope_and_credit": "Morgan Fiebig, aBa Mbirika and Jürgen Spilker posed the even-even extension for q = −1 in v2 Question 5.3. Their Corollary 3.13 handles the earlier parity classes from Ballot’s sufficient condition. The complete Lean solution uses the later TrureTuring theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source corollary imposes m > 2. At m = 2 and even p, V is constantly zero modulo 2 and U alternates, with respective periods 1 and 2. The case m = 4 is in scope. Definition 2.9 requires a positive index, and Definition 2.7 does the same for a return.",
+      "clause": "least-positive-periods",
+      "conclusion": "The least positive return describes each period uniquely.",
+      "definitions": "The two consecutive equalities are exactly the pair of congruences of Definition 2.7.",
+      "dependencies": "The target imports Mathlib.Data.ZMod.Basic and Mathlib.Order.Bounds.Basic. The two definitions implement recurrence and IsLeast. The separate complete proof uses even_lucas_periods at fixed TrureTuring commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "hypotheses": "Both periods are computed at the same m in the same recurrence setting.",
+      "nonvacuity": "With p = 4 and m = 4, V₁ ≡ 0. In ZMod 4 the U residues alternate 0,1 and the V residues alternate 2,0, giving least period 2 for each.",
+      "quantifiers": "IsLeast requires membership of the stated positive return and an inequality against every other positive return.",
+      "scope_and_credit": "Morgan Fiebig, aBa Mbirika and Jürgen Spilker posed the even-even extension for q = −1 in v2 Question 5.3. Their Corollary 3.13 handles the earlier parity classes from Ballot’s sufficient condition. The complete Lean solution uses the later TrureTuring theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source corollary imposes m > 2. At m = 2 and even p, V is constantly zero modulo 2 and U alternates, with respective periods 1 and 2. The case m = 4 is in scope. Definition 2.9 requires a positive index, and Definition 2.7 does the same for a return.",
+      "clause": "equality",
+      "conclusion": "Sharing this least element is equivalent to π_U(m) = π_V(m).",
+      "definitions": "The common index is least in the set of U returns and in the set of V returns.",
+      "dependencies": "The target imports Mathlib.Data.ZMod.Basic and Mathlib.Order.Bounds.Basic. The two definitions implement recurrence and IsLeast. The separate complete proof uses even_lucas_periods at fixed TrureTuring commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "hypotheses": "The result is conditional on the complete even-even, q = −1 hypotheses.",
+      "nonvacuity": "With p = 4 and m = 4, V₁ ≡ 0. In ZMod 4 the U residues alternate 0,1 and the V residues alternate 2,0, giving least period 2 for each.",
+      "quantifiers": "After a positive V-zero witness exists, a common least positive return is asserted.",
+      "scope_and_credit": "Morgan Fiebig, aBa Mbirika and Jürgen Spilker posed the even-even extension for q = −1 in v2 Question 5.3. Their Corollary 3.13 handles the earlier parity classes from Ballot’s sufficient condition. The complete Lean solution uses the later TrureTuring theorem.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e9c2e0acad5ec97a7f8252ab3bdd56e9e46b36b6cfdef04032fbd6122f65e61a",
+  "repository": "lean4human/L4H-20261208-105730-5C81-FMSLucasEvenPeriodsMinusOne",
+  "reviewer_operation": "site-review-8xYAc1hfViLrRuiNozNBISKI7VKIwgg7VBnaS4Dh42E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question 5.3 asks for the q = −1, even p, even m extension of Corollary 3.13. The corollary supplies m > 2 and the e_V(m) existence premise. Definitions 2.1, 2.7 and 2.9 and Conventions 2.2 and 2.10 determine the recurrence, least periods, positive entry and ambient domain. The frozen English manuscript, Chinese publication, and Target.lean carry each of these clauses. The proof reproduces the common least positive return of the two sequences over every allowed p and m.",
+  "source_digest": "298d0134d73501c492120e5fa4d6c8083775ae3ef1142900bce385b011080277",
+  "target_id": "proposition"
+}

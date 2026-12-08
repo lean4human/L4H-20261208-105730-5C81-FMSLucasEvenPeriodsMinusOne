@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Take a nonzero even integer $p$ and an even integer $m>2$.",
+      "id": "parameter-domain",
+      "lean_fragment": "∀ (p : ℤ) (m : ℕ), p ≠ 0 → Even p → Even m → 2 < m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "U_0=0,\\quad U_1=1,\\qquad V_0=2,\\quad V_1=p,\\qquad\nS_{n+2}=pS_{n+1}+S_n\\quad(n\\ge 0,\\ S=U,V).",
+      "id": "lucas-recurrence",
+      "lean_fragment": "def fmsLucasRecurrence {m : ℕ} (p a b : ZMod m) : ℕ → ZMod m\n  | 0 => a\n  | 1 => b\n  | n + 2 => p * fmsLucasRecurrence p a b (n + 1) + fmsLucasRecurrence p a b n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The entry point $e_V(m)$ exists exactly when there is an integer $r>0$ with $V_r\\equiv0\\pmod m$.",
+      "id": "positive-entry",
+      "lean_fragment": "(∃ r : ℕ, 0 < r ∧ V r = 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $S=U,V$, let $\\pi_S(m)$ be the least positive integer $t$ with $S_t\\equiv S_0\\pmod m$ and $S_{t+1}\\equiv S_1\\pmod m$.",
+      "id": "least-positive-periods",
+      "lean_fragment": "IsLeast {k : ℕ | 0 < k ∧ s k = s 0 ∧ s (k + 1) = s 1} r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every even parameter $p$ and even modulus $m>2$ in the setting below with $q=-1$, does the existence of the entry point $e_V(m)$ imply $\\pi_U(m)=\\pi_V(m)$?",
+      "id": "equality",
+      "lean_fragment": "∃ t : ℕ, fmsIsLeastPeriod U t ∧ fmsIsLeastPeriod V t",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5d4441e6bcca23dbc41a94e8be8cd28986685541",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the conditional equality of the two least positive periods throughout the even-parameter, even-modulus range of Question 5.3.",
+      "credit": "Morgan Fiebig, aBa Mbirika and Jürgen Spilker posed the question in arXiv:2408.14632v2, p. 32. Their Corollary 3.13 follows from Ballot’s theorem in the earlier parity cases. TrureTuring proves the full q = −1 case by specializing even_lucas_periods.",
+      "motivation": "When p is even, every V term is even and Ballot’s coprimality criterion fails at even m. The authors found numerical evidence for period equality at q = −1.",
+      "statement": "For every even parameter $p$ and even modulus $m>2$ in the setting below with $q=-1$, does the existence of the entry point $e_V(m)$ imply $\\pi_U(m)=\\pi_V(m)$?",
+      "title": "Fiebig–Mbirika–Spilker Question 5.3 on Equal Lucas Periods for q = −1 and Even p, m"
+    },
+    "zh": {
+      "contribution": "冻结命题保留问题 5.3 的全部偶参数与偶模数范围，并以两个序列共有最小正返回时间表达周期相等。",
+      "credit": "Morgan Fiebig、aBa Mbirika 与 Jürgen Spilker 在 arXiv:2408.14632v2 第 32 页提出问题。其推论 3.13 由 Ballot 定理得到，覆盖原有奇偶情形。TrureTuring 的 even_lucas_periods 取 q = −1 后证明本题。",
+      "motivation": "当 p 为偶数时，V 的所有项都为偶数。模数 m 为偶数时，Ballot 定理的互素条件失效。论文作者给出了 q = −1 时周期相等的数值证据。",
+      "statement": "在以下 $q=-1$ 的设定中，对每个偶参数 $p$ 和偶模数 $m>2$，若秩 $e_V(m)$ 存在，是否必有 $\\pi_U(m)=\\pi_V(m)$？",
+      "title": "Fiebig–Mbirika–Spilker 问题 5.3：q = −1 且 p、m 均为偶数时卢卡斯序列的周期相等"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-105730-5C81-FMSLucasEvenPeriodsMinusOne",
+  "review_scope": {
+    "boundary_cases": "The source corollary imposes m > 2. At m = 2 and even p, V is constantly zero modulo 2 and U alternates, with respective periods 1 and 2. The case m = 4 is in scope. Definition 2.9 requires a positive index, and Definition 2.7 does the same for a return.",
+    "correspondence": {
+      "conclusion": "There is a single positive index that is the least initial-pair return of U and of V modulo m.",
+      "correspondence": "Reduction from ℤ to ZMod m preserves the initial conditions and recurrence by induction. Positive integer indices and moduli have exactly the relevant natural-number representatives, and congruence becomes equality in ZMod m.",
+      "definitions": "Definition 2.1 gives U₀ = 0, U₁ = 1, V₀ = 2 and V₁ = p and the recurrence with coefficient −q. Definition 2.7 takes the first positive return of the initial pair. Definition 2.9 defines the entry point as the first positive zero modulo m.",
+      "hypotheses": "The target fixes q = −1, takes nonzero even integral p and even m > 2, and assumes a positive-index zero of V modulo m. The coprimality conventions hold automatically for q = −1.",
+      "reviewer": "site-review-8xYAc1hfViLrRuiNozNBISKI7VKIwgg7VBnaS4Dh42E",
+      "scope": "The v2 question requests the even-even extension at q = −1. The parameter may have either sign. The same-paper case q = 1 with an exceptional modulus is Question 5.4.",
+      "source_statement": "Question 5.3 in Fiebig, Mbirika and Spilker, arXiv:2408.14632v2, §5, p. 32, asks whether Corollary 3.13 on p. 17 extends to even p and even m at q = −1."
+    },
+    "dependencies": "The target imports Mathlib.Data.ZMod.Basic and Mathlib.Order.Bounds.Basic. The two definitions implement recurrence and IsLeast. The separate complete proof uses even_lucas_periods at fixed TrureTuring commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+    "domains": "p : ℤ includes both signs, and p ≠ 0 is the nondegeneracy condition at q = −1. The positive m > 2 and positive-index predicates agree with the natural-number representation.",
+    "nonvacuity": "With p = 4 and m = 4, V₁ ≡ 0. In ZMod 4 the U residues alternate 0,1 and the V residues alternate 2,0, giving least period 2 for each.",
+    "preparer": "site-publication-5d4441e6bcca23dbc41a94e8be8cd28986685541",
+    "reviewer": "site-review-8xYAc1hfViLrRuiNozNBISKI7VKIwgg7VBnaS4Dh42E",
+    "source_sha256": "298d0134d73501c492120e5fa4d6c8083775ae3ef1142900bce385b011080277",
+    "target_digest": "7fe59fba63bc7fe452dfa4edb09e60e7bd6aadfab27eaa3b8c14ff49bd482aff"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Morgan Fiebig",
+      "aBa Mbirika",
+      "Jürgen Spilker"
+    ],
+    "locator": "arXiv:2408.14632v2, §5, Question 5.3, p. 32, extending Corollary 3.13 (p. 17).",
+    "path": "README.md",
+    "prior_credit": "Morgan Fiebig, aBa Mbirika and Jürgen Spilker posed Question 5.3 and reported Mathematica evidence. Their Corollary 3.13, a consequence of Ballot’s Theorem 3.12, proves the conditional equality in the cases p odd or p even and m odd.",
+    "revision": "5d4441e6bcca23dbc41a94e8be8cd28986685541",
+    "sha256": "298d0134d73501c492120e5fa4d6c8083775ae3ef1142900bce385b011080277"
+  },
+  "source_digest": "298d0134d73501c492120e5fa4d6c8083775ae3ef1142900bce385b011080277",
+  "sources": {
+    "README.md": {
+      "sha256": "298d0134d73501c492120e5fa4d6c8083775ae3ef1142900bce385b011080277"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.ZMod.Basic\nimport Mathlib.Order.Bounds.Basic\n\n/-- The Lucas recurrence for q = -1, computed modulo m from a pair of initial values. -/\ndef fmsLucasRecurrence {m : ℕ} (p a b : ZMod m) : ℕ → ZMod m\n  | 0 => a\n  | 1 => b\n  | n + 2 => p * fmsLucasRecurrence p a b (n + 1) + fmsLucasRecurrence p a b n\n\n/-- Definition 2.7: the least positive return of the initial pair. -/\ndef fmsIsLeastPeriod {m : ℕ} (s : ℕ → ZMod m) (r : ℕ) : Prop :=\n  IsLeast {k : ℕ | 0 < k ∧ s k = s 0 ∧ s (k + 1) = s 1} r\n\n/-- Question 5.3 of Fiebig, Mbirika and Spilker (arXiv:2408.14632v2). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (p : ℤ) (m : ℕ), p ≠ 0 → Even p → Even m → 2 < m →\n    let U := fmsLucasRecurrence (p : ZMod m) 0 1\n    let V := fmsLucasRecurrence (p : ZMod m) 2 (p : ZMod m)\n    (∃ r : ℕ, 0 < r ∧ V r = 0) →\n    ∃ t : ℕ, fmsIsLeastPeriod U t ∧ fmsIsLeastPeriod V t\n",
+    "state": "preparing",
+    "target_digest": "7fe59fba63bc7fe452dfa4edb09e60e7bd6aadfab27eaa3b8c14ff49bd482aff"
+  },
+  "target_id": "proposition"
+}
